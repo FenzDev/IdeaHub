@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./frontend/public/IdeaHub_FullLogo.png" alt="IdeaHub logo" width="360" />
+</p>
+
 # IdeaHub
 
 IdeaHub is a community idea-management application for sharing proposals, voting, discussing ideas, and reviewing submissions. New proposals stay private until an administrator approves them.

@@ -13,7 +13,7 @@ export function FeedPage() {
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<"recent" | "popular">("recent");
   const [page, setPage] = useState(1);
-  const { data: user } = useCurrentUser();
+  const { data: user, isLoading: authLoading } = useCurrentUser();
   const feed = useQuery({
     queryKey: ["ideas", "feed", query, category, sort, page],
     queryFn: () => getIdeas({ q: query, category, sort, page }),
@@ -21,29 +21,27 @@ export function FeedPage() {
 
   return (
     <>
-      <section className="border-b border-line bg-surface">
-        <div className="wrap grid gap-8 py-12 md:grid-cols-[1.2fr_.8fr] md:items-end md:py-16">
-          <div>
-            <p className="eyebrow mb-4">A better future starts with a thought</p>
-            <h1 className="max-w-3xl font-display text-5xl font-black leading-[.98] tracking-tight sm:text-7xl">
-              Ideas grow <span className="text-accent">here.</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-muted">
-              Pitch the things you wish existed. Find your people. Build a community that turns bright ideas into real things.
-            </p>
-            {user?.role === "member" ? (
-              <Link className="btn btn-primary mt-7" to="/ideas/new">Share an idea <span aria-hidden="true">→</span></Link>
-            ) : !user ? (
+      {!authLoading && !user && (
+        <section className="border-b border-line bg-surface">
+          <div className="wrap grid gap-8 py-12 md:grid-cols-[1.2fr_.8fr] md:items-end md:py-16">
+            <div>
+              <p className="eyebrow mb-4">A better future starts with a thought</p>
+              <h1 className="max-w-3xl font-display text-5xl font-black leading-[.98] tracking-tight sm:text-7xl">
+                Ideas grow <span className="text-accent">here.</span>
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-7 text-muted">
+                Pitch the things you wish existed. Find your people. Build a community that turns bright ideas into real things.
+              </p>
               <Link className="btn btn-primary mt-7" to="/signup">Join the conversation <span aria-hidden="true">→</span></Link>
-            ) : null}
+            </div>
+            <div className="grid grid-cols-3 gap-3 border-t border-line pt-5 md:border-l md:border-t-0 md:pl-7">
+              <div><p className="text-2xl font-black">01</p><p className="mt-1 text-xs text-muted">Share it</p></div>
+              <div><p className="text-2xl font-black">02</p><p className="mt-1 text-xs text-muted">Find support</p></div>
+              <div><p className="text-2xl font-black">03</p><p className="mt-1 text-xs text-muted">Make it real</p></div>
+            </div>
           </div>
-          <div className="grid grid-cols-3 gap-3 border-t border-line pt-5 md:border-l md:border-t-0 md:pl-7">
-            <div><p className="text-2xl font-black">01</p><p className="mt-1 text-xs text-muted">Share it</p></div>
-            <div><p className="text-2xl font-black">02</p><p className="mt-1 text-xs text-muted">Find support</p></div>
-            <div><p className="text-2xl font-black">03</p><p className="mt-1 text-xs text-muted">Make it real</p></div>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
       <section className="wrap py-10 sm:py-14">
         <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div><p className="eyebrow mb-2">The community board</p><h2 className="text-3xl font-black tracking-tight">Explore ideas</h2></div>

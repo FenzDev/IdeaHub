@@ -13,6 +13,8 @@
   --accent-bright: #4D8CF5;
   --action: #1D4ED8;
   --on-action: #fff;
+  --ghost-hover-bg: #141414;
+  --ghost-hover-text: #fff;
 }
 
 :root.dark {
@@ -26,6 +28,8 @@
   --accent-bright: #4D8CF5;
   --action: #1D4ED8;
   --on-action: #fff;
+  --ghost-hover-bg: #fff;
+  --ghost-hover-text: #141414;
 }
 
 @theme inline {
@@ -65,7 +69,11 @@ button, input, select, textarea { font: inherit; }
       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
   }
   .btn-primary { @apply bg-action text-on-action hover:brightness-110; }
-  .btn-ghost { @apply border-ink text-ink hover:bg-ink hover:text-white; }
+  .btn-ghost { @apply border-ink text-ink; }
+  .btn-ghost:hover {
+    background-color: var(--ghost-hover-bg);
+    color: var(--ghost-hover-text);
+  }
   .btn-danger { @apply border-red-300 text-red-700 hover:bg-red-50; }
   .field {
     @apply w-full rounded-md border-2 border-line bg-surface px-4 py-3 text-ink outline-none transition-colors

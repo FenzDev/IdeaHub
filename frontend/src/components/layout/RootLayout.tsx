@@ -46,7 +46,7 @@ export function RootLayout() {
             {user ? (
               <>
                 {user.role === "member" && <Link className="btn btn-primary hidden px-3 py-2 sm:inline-flex" to="/ideas/new">+ Propose idea</Link>}
-                <Link className="btn btn-ghost hidden gap-2 px-3 py-2 sm:inline-flex" to="/profile" aria-label={`Profile for ${user.fullName}`}>
+                <Link className="btn btn-ghost hidden gap-2 border-0 px-3 py-2 sm:inline-flex" to="/profile" aria-label={`Profile for ${user.fullName}`}>
                   <span className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-full bg-action text-[11px] font-bold text-white">
                     {avatarUrl && !avatarFailed ? (
                       <img className="size-full object-cover" src={avatarUrl} alt="" onError={() => setFailedAvatarUrl(avatarUrl)} />
@@ -54,7 +54,7 @@ export function RootLayout() {
                   </span>
                   <span>{user.fullName}</span>
                 </Link>
-                <button className="btn btn-ghost px-3 py-2" disabled={logout.isPending} onClick={() => void handleLogout()}>
+                <button className="btn btn-ghost border-0 px-3 py-2" disabled={logout.isPending} onClick={() => void handleLogout()}>
                   Log out
                 </button>
               </>

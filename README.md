@@ -1,10 +1,17 @@
 <p align="center">
-  <img src="./frontend/public/IdeaHub_FullLogo.png" alt="IdeaHub logo" width="360" />
+  <img src="./media/logo.png" alt="IdeaHub logo" width="360" />
 </p>
 
 # IdeaHub
 
 IdeaHub is a community idea-management application for sharing proposals, voting, discussing ideas, and reviewing submissions. New proposals stay private until an administrator approves them.
+
+<p align="left">
+  <img src="./media/screenshot1.png" alt="IdeaHub logo" width="460" />
+  
+</p>
+<img src="./media/screenshot2.png" alt="IdeaHub logo" width="360" align="top"/>
+<img src="./media/screenshot3.png" alt="IdeaHub logo" height="240" />
 
 ## Stack
 

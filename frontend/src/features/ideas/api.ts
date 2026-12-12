@@ -14,6 +14,10 @@ export interface IdeaExpansionResult {
   resetsAt: string;
 }
 
+export interface IdeaExpansionInput extends IdeaInput {
+  prompt: string;
+}
+
 export interface FeedFilters {
   q: string;
   category: string;
@@ -51,7 +55,7 @@ export async function createIdea(input: IdeaInput): Promise<Idea> {
   return result.idea;
 }
 
-export async function expandIdeaDraft(input: IdeaInput): Promise<IdeaExpansionResult> {
+export async function expandIdeaDraft(input: IdeaExpansionInput): Promise<IdeaExpansionResult> {
   return api<IdeaExpansionResult>("/ideas/expand", { method: "POST", body: input });
 }
 

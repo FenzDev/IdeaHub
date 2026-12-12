@@ -21,6 +21,7 @@ const generatedIdeaSchema = z.object({
 });
 
 export interface ExpansionInput {
+  prompt: string;
   title: string;
   category?: IdeaCategory;
   description: string;
@@ -137,7 +138,7 @@ async function requestExpansion(input: ExpansionInput) {
         {
           role: "system",
           content:
-            `Create a complete, clear community project proposal from the member's input. Return one JSON object with exactly these fields: "title" (5-120 characters), "category" (one of ${IDEA_CATEGORIES.join(", ")}), and "description" (20-5000 characters). Choose the most suitable category, even if a category was supplied as a starting value. Preserve the member's intended idea and any stated facts; develop a concise, practical proposal without claiming it already exists or promising outcomes. If some fields are blank, generate them from the information that is present. The description should be under 250 words.`,
+            `Create a complete, clear community project proposal using the member's prompt and current draft. Follow the prompt's requested topic, audience, constraints, and tone where possible. Return one JSON object with exactly these fields: "title" (5-120 characters), "category" (one of ${IDEA_CATEGORIES.join(", ")}), and "description" (20-5000 characters). Choose the most suitable category, even if a category was supplied as a starting value. Preserve facts from the prompt and draft; develop a concise, practical proposal without claiming it already exists or promising outcomes. Generate any missing fields. The description should be under 250 words.`,
         },
         {
           role: "user",

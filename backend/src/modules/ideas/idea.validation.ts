@@ -20,10 +20,8 @@ export const commentSchema = z.object({
 });
 
 export const ideaExpansionSchema = z.object({
+  prompt: z.string().trim().min(3).max(2000),
   title: z.string().trim().max(120).optional().default(""),
   description: z.string().trim().max(5000).optional().default(""),
   category: z.enum(IDEA_CATEGORIES).optional(),
-}).refine(
-  (input) => input.title.length >= 3 || input.description.length >= 3,
-  "Enter at least a few words in the title or description to get started",
-);
+});

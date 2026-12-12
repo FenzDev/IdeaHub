@@ -4,7 +4,13 @@ import { Link, Navigate, useNavigate, useParams } from "react-router";
 import { Loading } from "../components/ui/Loading";
 import { Notice } from "../components/ui/Notice";
 import { useCurrentUser } from "../features/auth/hooks";
-import { createIdea, expandIdeaDraft, getMyIdea, type IdeaSuggestion, updateIdea } from "../features/ideas/api";
+import {
+  createIdea,
+  expandIdeaDraft,
+  getMyIdea,
+  type IdeaSuggestion,
+  updateIdea,
+} from "../features/ideas/api";
 import { ideaCategories, type IdeaCategory, type IdeaInput } from "../features/ideas/types";
 import { ApiError } from "../lib/api-client";
 
@@ -23,7 +29,10 @@ export function IdeaFormPage() {
   const [aiError, setAiError] = useState("");
   const [aiSuggestion, setAiSuggestion] = useState<IdeaSuggestion | null>(null);
   const [aiRemaining, setAiRemaining] = useState<number | null>(null);
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [promptDialogOpen, setPromptDialogOpen] = useState(false);
   const draftRevision = useRef(0);
+  const promptDialog = useRef<HTMLDialogElement>(null);
   const ideaQuery = useQuery({
     queryKey: ["ideas", "mine", id],
     queryFn: () => getMyIdea(id!),
@@ -42,12 +51,14 @@ export function IdeaFormPage() {
     },
   });
   const expansion = useMutation({
-    mutationFn: ({ draft }: { draft: IdeaInput; revision: number }) => expandIdeaDraft(draft),
+    mutationFn: ({ draft, prompt }: { draft: IdeaInput; prompt: string; revision: number }) =>
+      expandIdeaDraft({ ...draft, prompt }),
     onSuccess: (result, request) => {
       setAiRemaining(result.remaining);
       if (request.revision === draftRevision.current) {
         setAiSuggestion(result.suggestion);
         setAiError("");
+        setPromptDialogOpen(false);
       }
     },
     onError: (reason, request) => {
@@ -67,8 +78,19 @@ export function IdeaFormPage() {
   function generateSuggestion() {
     setAiSuggestion(null);
     setAiError("");
-    expansion.mutate({ draft: { ...values }, revision: draftRevision.current });
+    expansion.mutate({
+      draft: { ...values },
+      prompt: aiPrompt.trim(),
+      revision: draftRevision.current,
+    });
   }
+
+  useEffect(() => {
+    const dialog = promptDialog.current;
+    if (!dialog) return;
+    if (promptDialogOpen && !dialog.open) dialog.showModal();
+    if (!promptDialogOpen && dialog.open) dialog.close();
+  }, [promptDialogOpen]);
 
   useEffect(() => {
     if (ideaQuery.data) {
@@ -117,15 +139,18 @@ export function IdeaFormPage() {
           <button
             type="button"
             className="btn btn-primary"
-            disabled={expansion.isPending || aiRemaining === 0 || (values.title.trim().length < 3 && values.description.trim().length < 3)}
-            onClick={generateSuggestion}
+            disabled={expansion.isPending || aiRemaining === 0}
+            onClick={() => {
+              setAiError("");
+              setPromptDialogOpen(true);
+            }}
           >
-            {expansion.isPending ? "Generating idea…" : "Generate title, category & description"}
+            {aiRemaining === 0 ? "AI generations used today" : "Generate with AI"}
           </button>
           <p className="text-xs text-muted">
             {aiRemaining === 0
               ? "You’ve used all 10 AI generations for today. Your quota resets at midnight UTC."
-              : `Start with a few words in the title or description. Your title, category, and description are sent to the configured AI provider only when you click. ${aiRemaining === null ? "Up to 10 successful generations per UTC day." : `${aiRemaining} of 10 generations remaining today.`}`}
+              : `Describe your idea in a prompt. Your prompt and current form values are sent to the configured AI provider only when you generate. ${aiRemaining === null ? "Up to 10 successful generations per UTC day." : `${aiRemaining} of 10 generations remaining today.`}`}
           </p>
         </div>
         <label className="block text-sm font-bold" htmlFor="idea-description">Tell us more
@@ -168,6 +193,61 @@ export function IdeaFormPage() {
         {error && <Notice>{error}</Notice>}
         <button className="btn btn-primary" disabled={mutation.isPending}>{mutation.isPending ? "Saving…" : editing ? "Save and resubmit" : "Submit for review"}</button>
       </form>
+      <dialog
+        ref={promptDialog}
+        aria-labelledby="ai-prompt-title"
+        className="max-h-[90vh] w-[calc(100%-2rem)] max-w-xl border border-line bg-surface p-0 shadow-xl backdrop:bg-black/60"
+        onCancel={(event) => {
+          event.preventDefault();
+          if (!expansion.isPending) setPromptDialogOpen(false);
+        }}
+        onClose={() => setPromptDialogOpen(false)}
+      >
+        <div className="space-y-4 p-5 sm:p-7">
+          <div>
+            <p className="eyebrow mb-2">AI idea assistant</p>
+            <h2 id="ai-prompt-title" className="text-2xl font-black">What should we create?</h2>
+          </div>
+          <label htmlFor="ai-prompt" className="block text-sm font-bold">
+            Your prompt
+            <textarea
+              id="ai-prompt"
+              className="field mt-2 min-h-36 resize-y"
+              value={aiPrompt}
+              onChange={(event) => {
+                setAiPrompt(event.target.value);
+                setAiError("");
+              }}
+              maxLength={2000}
+              autoFocus
+              placeholder="Describe the idea, who it helps, any constraints, or the tone you want."
+            />
+            <span className="mt-1 block text-xs font-normal text-muted">{aiPrompt.length}/2,000 characters</span>
+          </label>
+          <p className="text-xs text-muted">
+            The prompt and your current title, category, and description are sent to the configured AI provider. The result will include all three fields for you to review.
+          </p>
+          {aiError && <Notice>{aiError}</Notice>}
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              className="btn btn-ghost"
+              disabled={expansion.isPending}
+              onClick={() => setPromptDialogOpen(false)}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={expansion.isPending || aiPrompt.trim().length < 3 || aiRemaining === 0}
+              onClick={generateSuggestion}
+            >
+              {expansion.isPending ? "Generating…" : "Generate idea"}
+            </button>
+          </div>
+        </div>
+      </dialog>
     </section>
   );
 }

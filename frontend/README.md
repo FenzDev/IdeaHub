@@ -46,7 +46,7 @@ npm run lint
 
 The shared API client sends cookies with requests and unwraps the API response envelope. TanStack Query handles server state and invalidation. The backend remains responsible for authorization and validation; route-level frontend checks are only for user experience.
 
-AI suggestions are generated only after the member clicks the form action. The entered title, category, and description are sent to the configured backend AI provider; suggestions can be reviewed and dismissed before applying. The backend enforces a limit of 10 successful generations per member per UTC day.
+AI suggestions are generated from a member-written prompt in the form dialog. The prompt and current title, category, and description are sent to the configured backend AI provider; suggestions can be reviewed and dismissed before applying. The backend enforces a limit of 10 successful generations per member per UTC day.
 
 ## Structure
 

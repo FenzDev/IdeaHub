@@ -6,11 +6,12 @@ import { DomainError } from "./idea.service.js";
 import { IDEA_CATEGORIES, type IdeaCategory } from "./idea.model.js";
 
 const DAILY_QUOTA = 10;
-const REQUEST_TIMEOUT_MS = 25_000;
+const REQUEST_TIMEOUT_MS = 60_000;
 
 const completionSchema = z.object({
   choices: z.array(z.object({
     message: z.object({ content: z.string().nullable().optional() }),
+    finish_reason: z.string().nullable().optional(),
   })),
 });
 
@@ -81,7 +82,7 @@ async function reserveUsage(userId: string, day: string) {
   const existing = await AiUsage.findOneAndUpdate(
     filter,
     { $inc: { used: 1 } },
-    { new: true },
+    { returnDocument: "after" },
   );
   if (existing) return existing;
 
@@ -109,7 +110,7 @@ async function reserveUsage(userId: string, day: string) {
   const raced = await AiUsage.findOneAndUpdate(
     filter,
     { $inc: { used: 1 } },
-    { new: true },
+    { returnDocument: "after" },
   );
   if (!raced) {
     throw new DomainError(
@@ -123,6 +124,8 @@ async function reserveUsage(userId: string, day: string) {
 
 async function requestExpansion(input: ExpansionInput) {
   const baseUrl = AI_BASE_URL.replace(/\/+$/, "");
+  const host = new URL(AI_BASE_URL).hostname;
+  const isOpenRouter = host === "openrouter.ai" || host.endsWith(".openrouter.ai");
   const response = await fetch(`${baseUrl}/chat/completions`, {
     method: "POST",
     headers: {
@@ -132,7 +135,8 @@ async function requestExpansion(input: ExpansionInput) {
     body: JSON.stringify({
       model: AI_MODEL,
       temperature: 0.4,
-      max_tokens: 700,
+      max_tokens: 2048,
+      ...(isOpenRouter ? { reasoning: { enabled: false } } : {}),
       response_format: { type: "json_object" },
       messages: [
         {
@@ -165,10 +169,16 @@ async function requestExpansion(input: ExpansionInput) {
   }
 
   const completion = completionSchema.safeParse(await response.json());
-  const content = completion.success
-    ? completion.data.choices[0]?.message.content?.trim()
-    : undefined;
+  const firstChoice = completion.success ? completion.data.choices[0] : undefined;
+  const content = firstChoice?.message.content?.trim();
   if (!content) {
+    if (firstChoice?.finish_reason === "length") {
+      throw new DomainError(
+        "AI_OUTPUT_LIMIT",
+        "The AI model used its output token limit before returning a suggestion. Try a model with a lower reasoning budget.",
+        502,
+      );
+    }
     throw new DomainError(
       "AI_INVALID_RESPONSE",
       "The AI service returned an empty or invalid suggestion.",

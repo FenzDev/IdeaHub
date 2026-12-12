@@ -10,7 +10,7 @@ The API is an Express 5 application written in TypeScript. It uses MongoDB throu
 
 The API refuses to start when required configuration is missing or invalid. Set `ADMIN_PASSWORD` to at least 8 characters. Public account registration always creates a member. The administrator signs in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`; these credentials are never included in public registration.
 
-AI writing assistance is optional and does not prevent the API from starting when it is unconfigured. Set `AI_API_KEY`, `AI_BASE_URL`, and `AI_MODEL` in the backend environment to enable it. The authenticated `POST /api/ideas/expand` route sends the member's prompt and current title, category, and description draft to that OpenAI-compatible provider and returns a suggested title, category, and description. Members explicitly review and apply the suggestion; the route allows 10 successful generations per member per UTC day. Failed provider requests do not consume quota.
+AI writing assistance is optional and does not prevent the API from starting when it is unconfigured. Set `AI_API_KEY`, `AI_BASE_URL`, and `AI_MODEL` in the backend environment to enable it. The authenticated `POST /api/ideas/expand` route sends the member's prompt and current title, category, and description draft to that OpenAI-compatible provider and returns a suggested title, category, and description. OpenRouter requests disable model reasoning so the output-token budget is available for the completed draft. Members explicitly review and apply the suggestion; the route allows 10 successful generations per member per UTC day. Failed provider requests do not consume quota.
 
 ## Scripts
 

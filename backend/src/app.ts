@@ -32,23 +32,38 @@ app.use((_req, res) => {
 app.use(
   (
     error: unknown,
-    _req: express.Request,
+    req: express.Request,
     res: express.Response,
     _next: express.NextFunction,
   ) => {
-    logger.error({ err: error }, "Request failed");
+    if (
+      error &&
+      typeof error === "object" &&
+      "type" in error &&
+      error.type === "entity.parse.failed"
+    ) {
+      logger.warn({ method: req.method, path: req.path }, "Rejected malformed JSON request");
+      res.status(400).json({
+        success: false,
+        error: { code: "INVALID_JSON", message: "Request body must contain valid JSON" },
+      });
+      return;
+    }
+
     if (
       error &&
       typeof error === "object" &&
       "code" in error &&
       error.code === 11000
     ) {
+      logger.warn({ method: req.method, path: req.path }, "Rejected duplicate resource");
       res.status(409).json({
         success: false,
         error: { code: "DUPLICATE_RESOURCE", message: "This value is already in use" },
       });
       return;
     }
+    logger.error({ err: error }, "Request failed");
     res.status(500).json({
       success: false,
       error: { code: "INTERNAL_SERVER_ERROR", message: "Internal server error" },

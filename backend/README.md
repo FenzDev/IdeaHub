@@ -8,7 +8,7 @@ The API is an Express 5 application written in TypeScript. It uses MongoDB throu
 2. Install dependencies with `npm install`.
 3. Run `npm run dev`. The API listens on port `3000` by default.
 
-The API refuses to start when required configuration is missing or invalid. Public account registration always creates a member. The administrator signs in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`; these credentials are never included in public registration.
+The API refuses to start when required configuration is missing or invalid. Set `ADMIN_PASSWORD` to at least 8 characters. Public account registration always creates a member. The administrator signs in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`; these credentials are never included in public registration.
 
 ## Scripts
 

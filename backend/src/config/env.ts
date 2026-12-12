@@ -7,7 +7,8 @@ config({ quiet: true });
 function readEnv<T>(name: string, schema: z.ZodType<T>, fallback?: string): T {
   const result = schema.safeParse(process.env[name] ?? fallback);
   if (!result.success) {
-    throw new Error(`Invalid environment variable '${name}': ${result.error.message}`);
+    const message = result.error.issues[0]?.message ?? "invalid value";
+    throw new Error(`Invalid environment variable '${name}': ${message}`);
   }
   return result.data;
 }
@@ -34,7 +35,10 @@ export const ADMIN_EMAIL = readEnv(
   "ADMIN_EMAIL",
   z.email().transform((email) => email.toLowerCase()),
 );
-export const ADMIN_PASSWORD = readEnv("ADMIN_PASSWORD", z.string().min(10));
+export const ADMIN_PASSWORD = readEnv(
+  "ADMIN_PASSWORD",
+  z.string().min(8, "must be at least 8 characters"),
+);
 export const ADMIN_USER_ID = createHash("sha256")
   .update(ADMIN_EMAIL)
   .digest("hex")

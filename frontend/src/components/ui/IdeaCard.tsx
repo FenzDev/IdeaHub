@@ -1,0 +1,30 @@
+import { Link } from "react-router";
+import type { Idea } from "../../features/ideas/types";
+
+export function IdeaCard({ idea }: { idea: Idea }) {
+  const author = typeof idea.userId === "string" ? "Community member" : idea.userId.fullName;
+  return (
+    <article className="group relative flex h-full flex-col border border-line bg-surface p-5 transition-shadow hover:shadow-[5px_5px_0_var(--line)] sm:p-6">
+      {idea.isFeatured && (
+        <span className="absolute right-4 top-4 rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-900">
+          Featured
+        </span>
+      )}
+      <div className="mb-4 flex items-center gap-2">
+        <span className="eyebrow">{idea.category}</span>
+        <span className="text-line">/</span>
+        <span className="text-xs text-muted">
+          {new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(idea.publishedAt ?? idea.createdAt))}
+        </span>
+      </div>
+      <Link to={`/ideas/${idea._id}`} className="mb-2 pr-16 text-xl font-extrabold leading-tight decoration-accent decoration-2 underline-offset-4 group-hover:underline">
+        {idea.title}
+      </Link>
+      <p className="mb-6 line-clamp-3 text-sm leading-6 text-muted">{idea.description}</p>
+      <div className="mt-auto flex items-center justify-between border-t border-line pt-4 text-xs text-muted">
+        <span>by <span className="font-bold text-ink">{author}</span></span>
+        <span className="flex gap-3 font-semibold"><span>▲ {idea.voteCount}</span><span>◌ {idea.commentCount}</span></span>
+      </div>
+    </article>
+  );
+}

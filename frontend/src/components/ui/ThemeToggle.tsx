@@ -21,7 +21,7 @@ export function ThemeToggle() {
 
   return (
     <button
-      className="btn btn-ghost size-10 p-0"
+      className="flex size-10 items-center justify-center rounded-full border-0 p-0 text-ink transition-colors hover:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       type="button"
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       aria-pressed={isDark}

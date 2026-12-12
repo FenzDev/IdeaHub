@@ -32,7 +32,6 @@ export function RootLayout() {
             {user?.role === "admin" && <NavLink className="hover:text-accent" to="/admin">Admin</NavLink>}
           </nav>
           <div className="flex items-center gap-2">
-            <ThemeToggle />
             {user ? (
               <>
                 {user.role === "member" && <Link className="btn btn-primary hidden px-3 py-2 sm:inline-flex" to="/ideas/new">+ Propose idea</Link>}
@@ -47,6 +46,7 @@ export function RootLayout() {
                 <Link className="btn btn-primary px-3 py-2" to="/signup">Join</Link>
               </>
             )}
+            <ThemeToggle />
           </div>
         </div>
         <div className="flex justify-center gap-5 border-t border-line py-2 text-xs font-semibold md:hidden">

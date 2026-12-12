@@ -6,7 +6,7 @@ export function IdeaCard({ idea }: { idea: Idea }) {
   return (
     <article className="group relative flex h-full flex-col border border-line bg-surface p-5 transition-shadow hover:shadow-[5px_5px_0_var(--line)] sm:p-6">
       {idea.isFeatured && (
-        <span className="absolute right-4 top-4 rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-900">
+        <span className="absolute right-4 top-4 rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-900 dark:bg-amber-950 dark:text-amber-200">
           Featured
         </span>
       )}

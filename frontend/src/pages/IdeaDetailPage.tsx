@@ -96,7 +96,7 @@ export function IdeaDetailPage() {
       <div className="mt-7 border border-line bg-surface p-5 sm:p-9">
         <div className="flex flex-wrap items-center gap-2">
           <span className="eyebrow">{idea.category}</span>
-          {idea.isFeatured && <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-900">Featured</span>}
+          {idea.isFeatured && <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-900 dark:bg-amber-950 dark:text-amber-200">Featured</span>}
         </div>
         <h1 className="mt-3 max-w-3xl text-4xl font-black leading-tight tracking-tight sm:text-5xl">{idea.title}</h1>
         <p className="mt-3 text-sm text-muted">
@@ -154,7 +154,7 @@ export function IdeaDetailPage() {
                     </form>
                   ) : <p className="mt-2 whitespace-pre-line text-sm leading-6 text-ink/80">{item.content}</p>}
                   {canEdit && editingId !== item._id && <button className="mt-2 mr-4 text-xs font-bold text-accent hover:underline" onClick={() => { setEditingId(item._id); setEditText(item.content); }}>Edit</button>}
-                  {canDelete && <button className="mt-2 text-xs font-bold text-red-700 hover:underline" disabled={deleteComment.isPending} onClick={() => deleteComment.mutate(item._id)}>Remove comment</button>}
+                  {canDelete && <button className="mt-2 text-xs font-bold text-red-700 hover:underline dark:text-red-300" disabled={deleteComment.isPending} onClick={() => deleteComment.mutate(item._id)}>Remove comment</button>}
                 </div>
               </div>
             );

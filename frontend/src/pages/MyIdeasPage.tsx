@@ -47,7 +47,7 @@ export function MyIdeasPage() {
           <article className="border border-line bg-surface p-5 sm:p-6" key={idea._id}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div><span className="eyebrow">{idea.category}</span><h2 className="mt-1 text-xl font-extrabold">{idea.title}</h2></div>
-              <span className={`rounded-full px-3 py-1 text-xs font-bold ${idea.status === "approved" ? "bg-emerald-100 text-emerald-800" : idea.status === "rejected" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`}>{statusLabels[idea.status]}</span>
+              <span className={`rounded-full px-3 py-1 text-xs font-bold ${idea.status === "approved" ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200" : idea.status === "rejected" ? "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200" : idea.status === "archived" ? "bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100" : "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200"}`}>{statusLabels[idea.status]}</span>
             </div>
             <p className="mt-3 whitespace-pre-line text-sm leading-6 text-muted">{idea.description}</p>
             {idea.rejectionReason && <div className="mt-4"><Notice><strong>Reviewer feedback:</strong> {idea.rejectionReason}</Notice></div>}

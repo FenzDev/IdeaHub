@@ -5,13 +5,18 @@
 # IdeaHub
 
 IdeaHub is a community idea-management application for sharing proposals, voting, discussing ideas, and reviewing submissions. New proposals stay private until an administrator approves them.
+<table>
+  <tr>
+    <td>
+      <img src="./media/screenshot1.png" alt="IdeaHub logo" width="100%" />
+      <img src="./media/screenshot2.png" alt="IdeaHub logo" width="100%" />
+    </td>
+    <td>
+      <img src="./media/screenshot3.png" alt="IdeaHub logo" height="100%" width="800" />
+    </td>
+  </tr>
+</table>
 
-<p align="left">
-  <img src="./media/screenshot1.png" alt="IdeaHub logo" width="460" />
-  
-</p>
-<img src="./media/screenshot2.png" alt="IdeaHub logo" width="360" align="top"/>
-<img src="./media/screenshot3.png" alt="IdeaHub logo" height="240" />
 
 ## Stack
 

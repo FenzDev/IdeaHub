@@ -9,7 +9,6 @@ import {
   castVote,
   editComment,
   getIdea,
-  removeComment,
 } from "../features/ideas/api";
 import { ApiError } from "../lib/api-client";
 
@@ -48,14 +47,6 @@ export function IdeaDetailPage() {
       ]);
     },
     onError: (reason) => setError(reason instanceof ApiError ? reason.message : "Your comment could not be posted."),
-  });
-  const deleteComment = useMutation({
-    mutationFn: (commentId: string) => removeComment(id, commentId),
-    onSuccess: () => Promise.all([
-      client.invalidateQueries({ queryKey: ["ideas", "detail", id] }),
-      client.invalidateQueries({ queryKey: ["ideas", "feed"] }),
-    ]),
-    onError: (reason) => setError(reason instanceof ApiError ? reason.message : "The comment could not be removed."),
   });
   const updateComment = useMutation({
     mutationFn: (input: { commentId: string; content: string }) =>
@@ -134,7 +125,6 @@ export function IdeaDetailPage() {
         {error && <div className="mt-4"><Notice>{error}</Notice></div>}
         <div className="mt-5 divide-y divide-line border-y border-line">
           {idea.comments.map((item) => {
-            const canDelete = user?.role === "admin" || user?.id === item.userId.id;
             const canEdit = user?.role === "member" && user.id === item.userId.id;
             return (
               <div className="flex gap-3 py-5" key={item._id}>
@@ -154,7 +144,6 @@ export function IdeaDetailPage() {
                     </form>
                   ) : <p className="mt-2 whitespace-pre-line text-sm leading-6 text-ink/80">{item.content}</p>}
                   {canEdit && editingId !== item._id && <button className="mt-2 mr-4 text-xs font-bold text-accent hover:underline" onClick={() => { setEditingId(item._id); setEditText(item.content); }}>Edit</button>}
-                  {canDelete && <button className="mt-2 text-xs font-bold text-red-700 hover:underline dark:text-red-300" disabled={deleteComment.isPending} onClick={() => deleteComment.mutate(item._id)}>Remove comment</button>}
                 </div>
               </div>
             );

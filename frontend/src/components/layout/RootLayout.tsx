@@ -22,9 +22,8 @@ export function RootLayout() {
     <div className="min-h-screen bg-page text-ink">
       <header className="sticky top-0 z-20 border-b border-line bg-page/95 backdrop-blur">
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-5">
-          <Link className="flex items-center gap-2 font-display text-xl font-black tracking-tight" to="/">
-            <span className="grid size-8 place-items-center rounded-md bg-accent text-sm text-white">i</span>
-            idea<span className="text-accent">hub</span>
+          <Link className="flex shrink-0 items-center" to="/" aria-label="IdeaHub home">
+            <img className="h-8 w-auto" src="/IdeaHub_FullLogo.png" alt="IdeaHub" />
           </Link>
           <nav className="hidden items-center gap-6 text-sm font-semibold md:flex">
             <NavLink className={({ isActive }) => isActive ? "text-accent" : "hover:text-accent"} to="/">Explore</NavLink>
@@ -62,7 +61,10 @@ export function RootLayout() {
       </main>
       <footer className="mt-16 border-t border-line">
         <div className="wrap flex flex-col gap-2 py-7 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <span className="font-bold text-ink">IdeaHub <span className="font-normal text-muted">— Ideas grow here.</span></span>
+          <span className="flex items-center gap-3">
+            <img className="h-7 w-auto" src="/IdeaHub_FullLogo.png" alt="IdeaHub" />
+            <span className="text-muted">— Ideas grow here.</span>
+          </span>
           <span>A community space for good ideas.</span>
         </div>
       </footer>

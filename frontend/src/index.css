@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --color-page: #f6f4ef;
   --color-surface: #fff;
   --color-ink: #141414;
   --color-muted: #5f5d58;
   --color-line: #d9d5cc;
-  --color-accent: #d63326;
+  --color-accent: #1D4ED8;
+  --color-accent-bright: #4D8CF5;
   --color-on-accent: #fff;
 }
 
@@ -18,10 +19,10 @@ body {
   margin: 0;
   background: #f6f4ef;
   color: #141414;
-  font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: #d63326; color: #fff; }
+::selection { background: #4D8CF5; color: #141414; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 
@@ -33,7 +34,7 @@ button, input, select, textarea { font: inherit; }
       text-sm font-bold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60
       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
   }
-  .btn-primary { @apply bg-accent text-on-accent hover:bg-red-700; }
+  .btn-primary { @apply bg-accent text-on-accent hover:bg-accent-bright hover:text-ink; }
   .btn-ghost { @apply border-ink text-ink hover:bg-ink hover:text-white; }
   .btn-danger { @apply border-red-300 text-red-700 hover:bg-red-50; }
   .field {

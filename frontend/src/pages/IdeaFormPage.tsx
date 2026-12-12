@@ -135,24 +135,6 @@ export function IdeaFormPage() {
             {ideaCategories.map((category) => <option key={category}>{category}</option>)}
           </select>
         </label>
-        <div className="space-y-2">
-          <button
-            type="button"
-            className="btn btn-primary"
-            disabled={expansion.isPending || aiRemaining === 0}
-            onClick={() => {
-              setAiError("");
-              setPromptDialogOpen(true);
-            }}
-          >
-            {aiRemaining === 0 ? "AI generations used today" : "Generate with AI"}
-          </button>
-          <p className="text-xs text-muted">
-            {aiRemaining === 0
-              ? "You’ve used all 10 AI generations for today. Your quota resets at midnight UTC."
-              : `Describe your idea in a prompt. Your prompt and current form values are sent to the configured AI provider only when you generate. ${aiRemaining === null ? "Up to 10 successful generations per UTC day." : `${aiRemaining} of 10 generations remaining today.`}`}
-          </p>
-        </div>
         <label className="block text-sm font-bold" htmlFor="idea-description">Tell us more
           <textarea
             id="idea-description"
@@ -166,6 +148,29 @@ export function IdeaFormPage() {
           />
           <span className="mt-1 block text-xs font-normal text-muted">20–5,000 characters · {values.description.length}/5,000</span>
         </label>
+        <div className="-mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-muted">
+            {aiRemaining === 0
+              ? "You’ve used all 10 AI generations for today. Your quota resets at midnight UTC."
+              : `Your prompt and current form values are sent to the configured AI provider only when you generate. ${aiRemaining === null ? "Up to 10 successful generations per UTC day." : `${aiRemaining} of 10 generations remaining today.`}`}
+          </p>
+          <button
+            type="button"
+            className="inline-flex w-fit items-center gap-2 whitespace-nowrap rounded px-2 py-1 text-xs leading-5 font-semibold text-muted transition-colors hover:bg-page hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={expansion.isPending || aiRemaining === 0}
+            onClick={() => {
+              setAiError("");
+              setPromptDialogOpen(true);
+            }}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4">
+              <path strokeLinecap="round" strokeLinejoin="round" d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="m19 14 .9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9L19 14Z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="m5 3 .6 1.4L7 5l-1.4.6L5 7l-.6-1.4L3 5l1.4-.6L5 3Z" />
+            </svg>
+            {aiRemaining === 0 ? "Daily AI limit reached" : "Generate with AI"}
+          </button>
+        </div>
         {aiError && <Notice>{aiError}</Notice>}
         {aiSuggestion && (
           <section className="space-y-3 border border-line bg-surface p-4" aria-label="AI-generated suggestion">
@@ -196,7 +201,7 @@ export function IdeaFormPage() {
       <dialog
         ref={promptDialog}
         aria-labelledby="ai-prompt-title"
-        className="max-h-[90vh] w-[calc(100%-2rem)] max-w-xl border border-line bg-surface p-0 shadow-xl backdrop:bg-black/60"
+        className="fixed left-1/2 top-1/2 m-0 max-h-[90vh] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 border border-line bg-surface p-0 shadow-xl backdrop:bg-black/60"
         onCancel={(event) => {
           event.preventDefault();
           if (!expansion.isPending) setPromptDialogOpen(false);

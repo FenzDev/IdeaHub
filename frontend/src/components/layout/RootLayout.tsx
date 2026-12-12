@@ -8,6 +8,17 @@ export function RootLayout() {
   const logout = useLogout();
   const navigate = useNavigate();
   const [logoutError, setLogoutError] = useState("");
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState("");
+  const avatarUrl = getAvatarUrl(user?.avatarUrl ?? "");
+  const avatarFailed = Boolean(avatarUrl && failedAvatarUrl === avatarUrl);
+  const nameParts = (user?.fullName.trim() || user?.username || "")
+    .split(/\s+/)
+    .filter(Boolean);
+  const initials = nameParts
+    .slice(0, 2)
+    .map((part) => Array.from(part)[0] ?? "")
+    .join("")
+    .toUpperCase();
 
   async function handleLogout() {
     setLogoutError("");
@@ -35,7 +46,14 @@ export function RootLayout() {
             {user ? (
               <>
                 {user.role === "member" && <Link className="btn btn-primary hidden px-3 py-2 sm:inline-flex" to="/ideas/new">+ Propose idea</Link>}
-                <Link className="hidden text-sm font-bold hover:text-accent sm:block" to="/profile">{user.fullName}</Link>
+                <Link className="btn btn-ghost hidden gap-2 px-3 py-2 sm:inline-flex" to="/profile" aria-label={`Profile for ${user.fullName}`}>
+                  <span className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-full bg-action text-[11px] font-bold text-white">
+                    {avatarUrl && !avatarFailed ? (
+                      <img className="size-full object-cover" src={avatarUrl} alt="" onError={() => setFailedAvatarUrl(avatarUrl)} />
+                    ) : initials}
+                  </span>
+                  <span>{user.fullName}</span>
+                </Link>
                 <button className="btn btn-ghost px-3 py-2" disabled={logout.isPending} onClick={() => void handleLogout()}>
                   Log out
                 </button>
@@ -72,4 +90,13 @@ export function RootLayout() {
       </footer>
     </div>
   );
+}
+
+function getAvatarUrl(value: string): string | undefined {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
 }

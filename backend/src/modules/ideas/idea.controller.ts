@@ -3,11 +3,13 @@ import { z } from "zod";
 import { IDEA_CATEGORIES } from "./idea.model.js";
 import {
   commentSchema,
+  ideaExpansionSchema,
   ideaInputSchema,
   reviewSchema,
 } from "./idea.validation.js";
 import { DomainError } from "./idea.service.js";
 import * as ideas from "./idea.service.js";
+import { expandIdeaDraft } from "./ai-assistant.service.js";
 
 function sendError(res: Response, error: unknown): boolean {
   if (error instanceof DomainError) {
@@ -94,6 +96,21 @@ export async function create(req: Request, res: Response, next: NextFunction) {
     const idea = await ideas.createIdea(req.user!.id, input.data);
     res.status(201).json({ success: true, data: { idea } });
   } catch (error) {
+    next(error);
+  }
+}
+
+export async function expandDraft(req: Request, res: Response, next: NextFunction) {
+  const input = ideaExpansionSchema.safeParse(req.body);
+  if (!input.success) {
+    invalid(res, input.error.issues[0]?.message ?? "Invalid idea draft");
+    return;
+  }
+  try {
+    const result = await expandIdeaDraft(req.user!.id, input.data);
+    res.json({ success: true, data: result });
+  } catch (error) {
+    if (sendError(res, error)) return;
     next(error);
   }
 }

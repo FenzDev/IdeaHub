@@ -10,6 +10,8 @@ The API is an Express 5 application written in TypeScript. It uses MongoDB throu
 
 The API refuses to start when required configuration is missing or invalid. Set `ADMIN_PASSWORD` to at least 8 characters. Public account registration always creates a member. The administrator signs in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`; these credentials are never included in public registration.
 
+AI writing assistance is optional and does not prevent the API from starting when it is unconfigured. Set `AI_API_KEY`, `AI_BASE_URL`, and `AI_MODEL` in the backend environment to enable it. The authenticated `POST /api/ideas/expand` route sends the member's title, category, and description draft to that OpenAI-compatible provider and returns a suggested title, category, and description. Members explicitly review and apply the suggestion; the route allows 10 successful generations per member per UTC day. Failed provider requests do not consume quota.
+
 ## Scripts
 
 ```powershell
@@ -35,6 +37,7 @@ npm run typecheck
 | GET | `/api/ideas/mine` | Member | List own proposals and statuses |
 | GET | `/api/ideas/mine/:id` | Member | Read an own proposal, including private statuses |
 | POST | `/api/ideas` | Member | Submit a pending proposal |
+| POST | `/api/ideas/expand` | Member | Generate a suggested title, category, and description |
 | PUT | `/api/ideas/:id` | Owner | Edit and resubmit an idea as pending |
 | DELETE | `/api/ideas/:id` | Owner | Withdraw an own non-archived idea |
 | PUT | `/api/ideas/:id/vote` | Member | Add or withdraw a vote |

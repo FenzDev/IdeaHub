@@ -36,8 +36,8 @@ npm run lint
 |---|---|
 | `/` | Public ideas feed, search, categories, and sorting |
 | `/ideas/:id` | Published idea, voting, and comments |
-| `/ideas/new` | Submit a proposal for review |
-| `/ideas/:id/edit` | Edit and resubmit an own proposal |
+| `/ideas/new` | Generate an optional AI suggestion for the title, category, and description, then submit a proposal for review |
+| `/ideas/:id/edit` | Edit, optionally generate an AI suggestion, and resubmit an own proposal |
 | `/my-ideas` | Track proposal statuses and reviewer feedback |
 | `/profile` | Manage member profile |
 | `/login` | Log in |
@@ -45,6 +45,8 @@ npm run lint
 | `/admin` | Review ideas and moderate published content |
 
 The shared API client sends cookies with requests and unwraps the API response envelope. TanStack Query handles server state and invalidation. The backend remains responsible for authorization and validation; route-level frontend checks are only for user experience.
+
+AI suggestions are generated only after the member clicks the form action. The entered title, category, and description are sent to the configured backend AI provider; suggestions can be reviewed and dismissed before applying. The backend enforces a limit of 10 successful generations per member per UTC day.
 
 ## Structure
 

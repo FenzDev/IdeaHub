@@ -39,6 +39,13 @@ export const ADMIN_PASSWORD = readEnv(
   "ADMIN_PASSWORD",
   z.string().min(8, "must be at least 8 characters"),
 );
+export const AI_API_KEY = readEnv("AI_API_KEY", z.string(), "");
+export const AI_BASE_URL = readEnv(
+  "AI_BASE_URL",
+  z.url(),
+  "https://api.openai.com/v1",
+);
+export const AI_MODEL = readEnv("AI_MODEL", z.string().min(1), "gpt-4o-mini");
 export const ADMIN_USER_ID = createHash("sha256")
   .update(ADMIN_EMAIL)
   .digest("hex")

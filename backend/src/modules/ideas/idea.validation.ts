@@ -18,3 +18,12 @@ export const reviewSchema = z.discriminatedUnion("status", [
 export const commentSchema = z.object({
   content: z.string().trim().min(1).max(2000),
 });
+
+export const ideaExpansionSchema = z.object({
+  title: z.string().trim().max(120).optional().default(""),
+  description: z.string().trim().max(5000).optional().default(""),
+  category: z.enum(IDEA_CATEGORIES).optional(),
+}).refine(
+  (input) => input.title.length >= 3 || input.description.length >= 3,
+  "Enter at least a few words in the title or description to get started",
+);

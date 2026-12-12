@@ -1,5 +1,18 @@
 import { api } from "../../lib/api-client";
-import type { Comment, Idea, IdeaDetail, IdeaInput, IdeaList } from "./types";
+import type { Comment, Idea, IdeaCategory, IdeaDetail, IdeaInput, IdeaList } from "./types";
+
+export interface IdeaSuggestion {
+  title: string;
+  category: IdeaCategory;
+  description: string;
+}
+
+export interface IdeaExpansionResult {
+  suggestion: IdeaSuggestion;
+  remaining: number;
+  limit: number;
+  resetsAt: string;
+}
 
 export interface FeedFilters {
   q: string;
@@ -36,6 +49,10 @@ export async function getMyIdea(id: string): Promise<Idea> {
 export async function createIdea(input: IdeaInput): Promise<Idea> {
   const result = await api<{ idea: Idea }>("/ideas", { method: "POST", body: input });
   return result.idea;
+}
+
+export async function expandIdeaDraft(input: IdeaInput): Promise<IdeaExpansionResult> {
+  return api<IdeaExpansionResult>("/ideas/expand", { method: "POST", body: input });
 }
 
 export async function updateIdea(id: string, input: IdeaInput): Promise<Idea> {

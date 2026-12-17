@@ -60,6 +60,7 @@ The configured owner login is supplied by `ADMIN_EMAIL` and `ADMIN_PASSWORD`; pu
 - One vote per member per idea, removable by the voter
 - Flat comments on published ideas
 - Backend-enforced ownership, role, publication, and input-validation rules
+- AI-powered idea generation assistant that helps members turn their initial thoughts or rough concepts into clear and well-presented proposals
 
 ## Checks
 

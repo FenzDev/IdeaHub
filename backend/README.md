@@ -20,7 +20,10 @@ npm run build
 npm run start
 npm run lint
 npm run typecheck
+npm run seed:mock
 ```
+
+`npm run seed:mock` adds four mock member accounts, eight approved ideas, and sample comments to the configured MongoDB database. The seed uses stable IDs, so rerunning it does not create duplicates. All mock accounts use the password `MockPass123!`.
 
 ## Routes
 

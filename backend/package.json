@@ -8,7 +8,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "lint": "oxlint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed:mock": "tsx scripts/seed-mock-data.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -12,6 +12,7 @@ import {
 } from '../features/ideas/api';
 import { ApiError } from '../lib/api-client';
 import { formatTimeAgo } from '@/utils/date';
+import { ArrowBigUp } from 'lucide-react';
 
 export function IdeaDetailPage() {
   const { id = '' } = useParams();
@@ -145,8 +146,8 @@ export function IdeaDetailPage() {
             disabled={vote.isPending || user?.role === 'admin'}
             onClick={() => requireMember(() => vote.mutate(!idea.votedByMe))}
           >
-            {idea.votedByMe ? '▲ Voted' : '△ Vote'}{' '}
-            <span>{idea.voteCount}</span>
+            <ArrowBigUp className="inline size-4" />
+            {idea.votedByMe ? 'Voted' : 'Vote'} <span>{idea.voteCount}</span>
           </button>
           <span className="text-sm text-muted">
             {idea.commentCount}{' '}

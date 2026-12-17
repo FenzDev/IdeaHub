@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import type { Idea } from "../../features/ideas/types";
+import { ArrowBigUp, MessageSquare } from "lucide-react";
 
 export function IdeaCard({ idea }: { idea: Idea }) {
   const author = typeof idea.userId === "string" ? "Community member" : idea.userId.fullName;
@@ -28,7 +29,7 @@ export function IdeaCard({ idea }: { idea: Idea }) {
         <p className="mb-6 line-clamp-3 text-sm leading-6 text-muted">{idea.description}</p>
         <div className="mt-auto flex items-center justify-between border-t border-line pt-4 text-xs text-muted">
           <span>by <span className="font-bold text-ink">{author}</span></span>
-          <span className="flex gap-3 font-semibold"><span>▲ {idea.voteCount}</span><span>◌ {idea.commentCount}</span></span>
+          <span className="flex gap-3 font-semibold"><span><ArrowBigUp className="inline size-4"/> {idea.voteCount}</span><span><MessageSquare className="inline size-4"/> {idea.commentCount}</span></span>
         </div>
       </article>
     </Link>

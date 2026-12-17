@@ -48,6 +48,11 @@ export function RootLayout() {
             </Link>
             {user && (
               <nav className="hidden items-center gap-6 text-sm font-semibold md:flex">
+                {user && (
+                  <NavLink className="hover:text-accent" to="/ideas">
+                    Explore ideas
+                  </NavLink>
+                )}
                 {user.role === 'member' && (
                   <NavLink className="hover:text-accent" to="/my-ideas">
                     My ideas

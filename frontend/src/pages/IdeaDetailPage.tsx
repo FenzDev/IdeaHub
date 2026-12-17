@@ -24,7 +24,7 @@ export function IdeaDetailPage() {
   const [editingId, setEditingId] = useState('');
   const [editText, setEditText] = useState('');
   const ideaQuery = useQuery({
-    queryKey: ['ideas', 'detail', id],
+    queryKey: ['ideas', 'detail', id, user?.id],
     queryFn: () => getIdea(id),
     enabled: Boolean(id),
   });
@@ -144,6 +144,8 @@ export function IdeaDetailPage() {
           <button
             className={`btn ${idea.votedByMe ? 'btn-primary' : 'btn-ghost'}`}
             disabled={vote.isPending || user?.role === 'admin'}
+            aria-label={idea.votedByMe ? 'Remove your vote' : 'Vote for this idea'}
+            title={idea.votedByMe ? 'Click to remove your vote' : undefined}
             onClick={() => requireMember(() => vote.mutate(!idea.votedByMe))}
           >
             <ArrowBigUp className="inline size-4" />

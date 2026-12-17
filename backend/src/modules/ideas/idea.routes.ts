@@ -1,16 +1,16 @@
 import { Router } from "express";
-import { authenticate } from "../../middleware/auth.middleware.js";
+import { authenticate, optionalAuthenticate } from "../../middleware/auth.middleware.js";
 import { requireRole } from "../../middleware/role.middleware.js";
 import * as controller from "./idea.controller.js";
 
 const router = Router();
 
-router.get("/", controller.listPublic);
+router.get("/", optionalAuthenticate, controller.listPublic);
 router.get("/mine", authenticate, requireRole("member"), controller.listMine);
 router.get("/mine/:id", authenticate, requireRole("member"), controller.getMine);
 router.post("/expand", authenticate, requireRole("member"), controller.expandDraft);
 router.post("/", authenticate, requireRole("member"), controller.create);
-router.get("/:id", controller.getPublic);
+router.get("/:id", optionalAuthenticate, controller.getPublic);
 router.put("/:id", authenticate, requireRole("member"), controller.updateMine);
 router.delete("/:id", authenticate, requireRole("member"), controller.withdrawMine);
 router.put("/:id/vote", authenticate, requireRole("member"), controller.vote);

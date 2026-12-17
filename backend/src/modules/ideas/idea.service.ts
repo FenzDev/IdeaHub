@@ -38,6 +38,7 @@ export async function listPublicIdeas(options: {
   sort?: string;
   page: number;
   limit: number;
+  userId?: string;
 }) {
   const filter: Record<string, unknown> = { status: "approved" };
   if (options.category) filter.category = options.category;
@@ -101,7 +102,22 @@ export async function listPublicIdeas(options: {
     ]),
     Idea.countDocuments(filter),
   ]);
-  return { items: ideas, total, page: options.page, pages: Math.ceil(total / options.limit) };
+  const votes = options.userId && ideas.length > 0
+    ? await Vote.find({
+        userId: options.userId,
+        ideaId: { $in: ideas.map((idea) => idea._id) },
+      }).select("ideaId").lean()
+    : [];
+  const votedIdeaIds = new Set(votes.map((vote) => String(vote.ideaId)));
+  return {
+    items: ideas.map((idea) => ({
+      ...idea,
+      votedByMe: votedIdeaIds.has(String(idea._id)),
+    })),
+    total,
+    page: options.page,
+    pages: Math.ceil(total / options.limit),
+  };
 }
 
 export async function getPublicIdea(id: string, userId?: string) {
@@ -198,7 +214,11 @@ export async function voteOnIdea(id: string, userId: string, vote: boolean): Pro
   assertPublished(idea.status);
   if (vote) {
     try {
-      await Vote.create({ ideaId: id, userId });
+      await Vote.updateOne(
+        { ideaId: id, userId },
+        { $setOnInsert: { ideaId: id, userId } },
+        { upsert: true },
+      );
     } catch (error) {
       if (
         error &&
@@ -206,7 +226,7 @@ export async function voteOnIdea(id: string, userId: string, vote: boolean): Pro
         "code" in error &&
         error.code === 11000
       ) {
-        throw new DomainError("ALREADY_VOTED", "You have already voted for this idea", 409);
+        return;
       }
       throw error;
     }

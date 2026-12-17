@@ -48,7 +48,10 @@ export async function listPublic(req: Request, res: Response, next: NextFunction
     return;
   }
   try {
-    res.json({ success: true, data: await ideas.listPublicIdeas(query.data) });
+    res.json({
+      success: true,
+      data: await ideas.listPublicIdeas({ ...query.data, userId: req.user?.id }),
+    });
   } catch (error) {
     next(error);
   }

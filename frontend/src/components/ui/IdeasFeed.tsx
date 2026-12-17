@@ -5,15 +5,17 @@ import { useState } from 'react';
 import { Loading } from './Loading';
 import { Notice } from './Notice';
 import { IdeaCard } from './IdeaCard';
+import { useCurrentUser } from '@/features/auth/hooks';
 
 export function IdeasFeed({}) {
+  const { data: user } = useCurrentUser();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
   const [sort, setSort] = useState<'recent' | 'popular'>('recent');
   const [page, setPage] = useState(1);
 
   const feed = useQuery({
-    queryKey: ['ideas', 'feed', query, category, sort, page],
+    queryKey: ['ideas', 'feed', query, category, sort, page, user?.id],
     queryFn: () => getIdeas({ q: query, category, sort, page }),
   });
 

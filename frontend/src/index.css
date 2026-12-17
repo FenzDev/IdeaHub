@@ -124,7 +124,7 @@ button, input, select, textarea { font: inherit; }
 
   .hero-reveal,
   .hero-stat {
-    animation: hero-reveal 720ms cubic-bezier(.2, .75, .25, 1) both;
+    animation: hero-reveal 1000ms cubic-bezier(.2, .75, .25, 1) both;
   }
 
   .hero-copy > .hero-reveal:nth-child(1) { animation-delay: 80ms; }
